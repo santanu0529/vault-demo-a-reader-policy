@@ -1,0 +1,26 @@
+Date: 2026-12-08 22:29
+Vault version: Vault v2.2.2 (c56e7e670bd8c79104c27b6c10138226538a6db2), built 2026-11-11T13:53:02Z
+--- Setup (root token, setup only) ---
+PASS  secret/ is a KV v2 mount (options.version = 2)
+PASS  assigned policies (demo-a-reader)
+PASS  token_policies (demo-a-reader)
+PASS  no identity policies (identity_policies=[])
+--- Phase 1: restricted token, secrets do not exist yet ---
+PASS  create demo-a denied (HTTP 403, expected 403)
+PASS  create demo-b denied (HTTP 403, expected 403)
+--- Root seeds dummy data (setup only) ---
+--- Phase 2: restricted token, secrets exist (HTTP API) ---
+PASS  read demo-a allowed (HTTP 200, expected 200)
+PASS  read demo-b denied (HTTP 403, expected 403)
+PASS  write demo-a denied (HTTP 403, expected 403)
+PASS  write demo-b denied (HTTP 403, expected 403)
+PASS  list ACL policies denied (HTTP 403, expected 403)
+PASS  read assessment-existing denied (HTTP 403, expected 403)
+PASS  create assessment-new denied (HTTP 403, expected 403)
+PASS  update assessment-existing denied (HTTP 403, expected 403)
+PASS  delete assessment-existing denied (HTTP 403, expected 403)
+--- Phase 3: restricted token (CLI) ---
+PASS  CLI read demo-a allowed (expected dummy value)
+PASS  CLI read demo-b denied (expected permission denied)
+PASS  CLI write demo-a denied (expected permission denied)
+RESULT: ALL CHECKS PASSED
